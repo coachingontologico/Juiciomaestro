@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>COACHING - Los juicios maestros</title>
+  <style>
+    :root {
+      --azul: #0b3d91;
+      --azul-2: #1764c0;
+      --azul-claro: #eaf2ff;
+      --blanco: #ffffff;
+      --texto: #17345f;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(180deg, var(--azul), var(--azul-2));
+      color: var(--texto);
+      min-height: 100vh;
+    }
+
+    header {
+      text-align: center;
+      color: var(--blanco);
+      padding: 42px 20px 30px;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: clamp(2.8rem, 8vw, 5rem);
+      font-weight: 900;
+      letter-spacing: 1px;
+    }
+
+    header h2 {
+      margin: 8px 0 0;
+      font-size: clamp(1.2rem, 3vw, 2rem);
+      font-weight: 400;
+    }
+
+    main {
+      width: min(900px, 92%);
+      margin: 0 auto 45px;
+    }
+
+    .contenedor {
+      background: var(--blanco);
+      border-radius: 22px;
+      padding: 30px;
+      margin-bottom: 20px;
+      box-shadow: 0 12px 30px rgba(0,0,0,.15);
+    }
+
+    .pregunta {
+      margin-bottom: 28px;
+    }
+
+    .pregunta:last-child {
+      margin-bottom: 0;
+    }
+
+    h3 {
+      color: var(--azul);
+      font-size: 1.25rem;
+      margin: 0 0 10px;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 135px;
+      padding: 15px;
+      border: 2px solid #b9d0f3;
+      border-radius: 14px;
+      resize: vertical;
+      font-family: inherit;
+      font-size: 1rem;
+      color: var(--texto);
+      outline: none;
+      background: #fff;
+    }
+
+    textarea:focus {
+      border-color: var(--azul-2);
+      box-shadow: 0 0 0 3px rgba(23,100,192,.12);
+    }
+
+    .enviar {
+      display: block;
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      padding: 17px 20px;
+      background: var(--azul);
+      color: white;
+      font-size: 1.1rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .enviar:hover {
+      background: #072d6b;
+    }
+
+    footer {
+      text-align: center;
+      color: rgba(255,255,255,.85);
+      padding-bottom: 30px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>COACHING</h1>
+    <h2>Los juicios maestros</h2>
+  </header>
+
+  <main>
+    <section class="contenedor">
+
+      <div class="pregunta">
+        <h3>1. ¿Cómo creo que son las cosas?</h3>
+        <textarea id="son" placeholder="La gente es...&#10;Mi pareja es...&#10;El dinero es...&#10;Los hombres son..."></textarea>
+      </div>
+
+      <div class="pregunta">
+        <h3>2. ¿Cómo creo que deberían ser?</h3>
+        <textarea id="deberian" placeholder="La gente debería...&#10;Mi pareja debería...&#10;El dinero debería...&#10;Los hombres deberían..."></textarea>
+      </div>
+
+      <div class="pregunta">
+        <h3>3. ¿Qué me pasa cuando la realidad no coincide con lo que debería?</h3>
+        <textarea id="pasa" placeholder="Enojo, frustración, tristeza, resignación, control, etc."></textarea>
+      </div>
+
+      <div class="pregunta">
+        <h3>4. ¿Qué tengo que aceptar?</h3>
+        <textarea id="aceptar" placeholder="Acepto que...&#10;...es como es, aunque yo preferiría que fuera diferente."></textarea>
+      </div>
+
+    </section>
+
+    <section class="contenedor">
+      <button class="enviar" onclick="enviarWhatsApp()">
+        Enviar al entrenador
+      </button>
+    </section>
+  </main>
+
+  <footer>
+    Coaching · Los juicios maestros
+  </footer>
+
+  <script>
+    function enviarWhatsApp() {
+      const son = document.getElementById("son").value;
+      const deberian = document.getElementById("deberian").value;
+      const pasa = document.getElementById("pasa").value;
+      const aceptar = document.getElementById("aceptar").value;
+
+      const mensaje =
+        "COACHING - LOS JUICIOS MAESTROS%0A%0A" +
+        "*¿Cómo creo que son las cosas?*%0A" + encodeURIComponent(son) + "%0A%0A" +
+        "*¿Cómo creo que deberían ser?*%0A" + encodeURIComponent(deberian) + "%0A%0A" +
+        "*¿Qué me pasa cuando la realidad no coincide con lo que debería?*%0A" +
+        encodeURIComponent(pasa) + "%0A%0A" +
+        "*¿Qué tengo que aceptar?*%0A" + encodeURIComponent(aceptar);
+
+      const telefono = "543704097249";
+      window.open("https://wa.me/" + telefono + "?text=" + mensaje, "_blank");
+    }
+  </script>
+
+</body>
+</html>
